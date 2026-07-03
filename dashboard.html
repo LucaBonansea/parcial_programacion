@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header>
+
+        <a class="logo" href="dashboard.html" aria-label="Fake Shop">
+            <img src="assets/imgs/logo.png" alt="Fake Shop" class="logo-img">
+        </a>
+
+        <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Buscar productos..." class="search-input">
+        </div>
+
+        <section class="header-right">
+
+            <div class="header-item">
+                <i class="fa-solid fa-cart-arrow-down"></i>
+                <p>(<span class="cart-count">0</span>)</p>
+                $<span class="saldo">0</span>
+            </div>
+            
+            <div type="button" class="user-btn">
+                <i class="fa-solid fa-user"></i>
+                <span>Nicolas Perez</span>
+            </div>
+            
+        </section>
+        
+    </header>
+
+    <main>
+        <section class="categorias">
+            <h2>Categorias</h2>
+
+            <ul>
+                <li><button class="btn-todos cat-btn1"><i class="fa-solid fa-cart-shopping"></i><span>All</span></button></li>
+                <li><button class="btn-men cat-btn"><i class="fa-solid fa-shirt"></i><span>Men's clothes</span></button></li>
+                <li><button class="btn-woman cat-btn"><i class="fa-solid fa-person-dress"></i><span>Women's clothes</span></button></li>
+                <li><button class="btn-jewelry cat-btn"><i class="fa-regular fa-gem"></i><span>Jewelry</span></button></li>
+                <li><button class="btn-electronics cat-btn"><i class="fa-solid fa-computer"></i><span>Electronics</span></button></li>
+            </ul>
+
+
+        </section>
+
+        <section class="productos-container">
+
+        </section>
+        <section class="info">
+
+
+            <h1 class="inf-titl">Carrito</h1>
+
+            <section class="list-added-prod">
+                <!-- <div class="added-prod">
+                    <img src="https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_t.png" alt="" style="width: auto; height: 30px;">
+
+                    <div class="desc">
+                        <h3>Laptop</h3>
+                        <span>$157</span>
+                    </div>
+
+                    <button>Eliminar</button>
+                </div> -->
+            </section>
+            
+            
+            
+            
+            <div class="total">
+                <p>Total</p>
+                <h6>$<span class="saldo1">0</span></h6>
+            </div>
+
+            <div class="buy1"><button class="buy">Finalizar Compra</button></div>
+
+
+
+
+
+        </section>
+
+    </main>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
