@@ -44,6 +44,8 @@ async function obtenerProductos() {
       tarjeta.appendChild(img);
       tarjeta.appendChild(precio);
 
+      
+
       boton.addEventListener('click', (event) =>{
         const list_tarjeta = document.createElement("div");
         list_tarjeta.classList.add("added-prod");
@@ -66,6 +68,8 @@ async function obtenerProductos() {
         const btn_eliminar = document.createElement("button");
         btn_eliminar.textContent = "Eliminar";
 
+        
+
         desc_container.appendChild(list_title);
         desc_container.appendChild(list_precio);
 
@@ -74,6 +78,19 @@ async function obtenerProductos() {
         list_tarjeta.appendChild(btn_eliminar);
 
         list_added_prod.appendChild(list_tarjeta);
+
+        btn_eliminar.addEventListener('click', function(event){
+          cantidad_value--;
+          price_total-=producto.price;
+
+          cantidad.textContent = cantidad_value;
+          precio_total.textContent = price_total.toFixed(2);
+          precio_total1.textContent = price_total.toFixed(2);
+          console.log("Se ha eliminado correctamente!");  
+          list_tarjeta.remove();
+
+        })
+
 
         cantidad_value++;
         price_total+=producto.price;
@@ -86,6 +103,8 @@ async function obtenerProductos() {
 
       productos_container.appendChild(tarjeta);
     });
+
+  
 
     configurarFiltros();
   } catch (error) {
@@ -154,5 +173,7 @@ function filtrar_por_categoria(categoria_seleccionada) {
     }
   });
 }
+
+
 
 obtenerProductos();
