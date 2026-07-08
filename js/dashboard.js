@@ -7,8 +7,9 @@ const precio_total1 = document.querySelector(".saldo1");
 
 const contenedor_caregorias = document.querySelector(".container-categorias");
 
-let carrito = [];
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
+actualizarCarrito();
 obtenerProductos();
 obtener_categorias();
 
@@ -22,7 +23,7 @@ async function obtener_categorias(){
 
     const categorias = await respuesta.json();
 
-    console.log(categorias);
+    // console.log(categorias);
 
     agregar_filtros(categorias);
   }catch(error){
@@ -312,6 +313,8 @@ function actualizarCarrito() {
   cantidad.textContent = cantidad_productos;
   precio_total.textContent = total.toFixed(2);
   precio_total1.textContent = total.toFixed(2);
+
+  localStorage.setItem("carrito", JSON.stringify(carrito));
 }
 
 
