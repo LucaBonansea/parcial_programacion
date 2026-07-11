@@ -4,8 +4,16 @@ const cantidad = document.querySelector(".cart-count");
 const precio_total = document.querySelector(".saldo");
 const list_added_prod = document.querySelector(".list-added-prod");
 const precio_total1 = document.querySelector(".saldo1");
+const finalizar_compra = document.querySelector(".buy1");
 
 const contenedor_caregorias = document.querySelector(".container-categorias");
+const token = localStorage.getItem("token");
+
+localStorage.removeItem("token");
+
+if(!token){
+  window.location.href = "login.html";
+}
 
 let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
@@ -37,7 +45,7 @@ function agregar_filtros(categorias){
   const botonTodos = document.createElement("button");
 
   botonTodos.classList.add("cat-btn", "btn-todos");
-  botonTodos.innerHTML = `<i class="fa-solid fa-cart-shopping"></i><span>All</span>`;
+  botonTodos.innerHTML = `<i class="fa-solid fa-cart-shopping"></i><span>Todos</span>`;
 
   filtro_todos.appendChild(botonTodos);
   contenedor_caregorias.appendChild(filtro_todos);
@@ -46,8 +54,7 @@ function agregar_filtros(categorias){
     const filtro = document.createElement("li");
 
     const boton = document.createElement("button");
-
-
+    const span = document.createElement("span")
     
 
     boton.classList.add("cat-btn");
@@ -56,22 +63,26 @@ function agregar_filtros(categorias){
     case "men's clothing":
        boton.classList.add("btn-men");
        boton.innerHTML = `<i class="fa-solid fa-shirt"></i>`;
+       span.textContent = "Hombre";
        console.log("TEST");
         break;
 
     case "women's clothing":
         boton.classList.add("btn-woman");
         boton.innerHTML = `<i class="fa-solid fa-person-dress"></i>`;
+         span.textContent = "Mujer";
         console.log("Ropa de mujer");
         break;
 
     case "jewelery":
       boton.classList.add("btn-jewelry");
       boton.innerHTML  = `<i class="fa-regular fa-gem"></i>`;
+       span.textContent = "Joyeria";
         console.log("Joyería");
         break;
 
     case "electronics":
+       span.textContent = "Eletronica";
       boton.classList.add("btn-electronics");
       boton.innerHTML = `<i class="fa-solid fa-computer"></i>`;
         console.log("Electrónica");
@@ -83,8 +94,7 @@ function agregar_filtros(categorias){
 
     filtro.appendChild(boton);
 
-    const span = document.createElement("span")
-    span.textContent = categoria;
+    
 
     boton.appendChild(span);
 
@@ -277,7 +287,7 @@ function actualizarCarrito() {
 
     const list_precio = document.createElement("span");
 
-    list_precio.textContent = producto.price;
+    list_precio.textContent = `$${producto.price.toFixed(2)}`;
 
     const list_cantidad = document.createElement("p");
     list_cantidad.textContent = `x${producto.cantidad}`;
@@ -318,3 +328,62 @@ function actualizarCarrito() {
 }
 
 
+
+finalizar_compra.addEventListener("click", (event) => {
+  event.preventDefault();
+
+  if (carrito.length === 0) {
+    mostrarNotificacion(
+      "Carrito vacío",
+      "Agrega productos antes de finalizar la compra."
+    );
+    return;
+  }
+
+  mostrarNotificacion(
+    "Compra realizada",
+    "Se ha finalizado la compra correctamente."
+  );
+
+  // Vaciar carrito
+  carrito = [];
+  actualizarCarrito();
+});
+
+function mostrarNotificacion(titulo, mensaje) {
+  // Elimina una notificación anterior si existe
+  const anterior = document.querySelector(".notification");
+  if (anterior) {
+    anterior.remove();
+  }
+
+  const notificacion = document.createElement("div");
+  notificacion.className = "notification";
+
+  notificacion.innerHTML = `
+    <div class="notification__icon"></div>
+
+    <div class="notification__body">
+      <h2 class="notification__header">${titulo}</h2>
+      <p class="notification__text">${mensaje}</p>
+    </div>
+
+    <div class="notification__action">
+      <button class="button" aria-label="Cerrar">
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(notificacion);
+
+  // Botón para cerrar
+  notificacion.querySelector(".button").addEventListener("click", () => {
+    notificacion.remove();
+  });
+
+  // Se elimina automáticamente después de 4 segundos
+  setTimeout(() => {
+    notificacion.remove();
+  }, 4000);
+}

@@ -41,5 +41,45 @@ async function login(usuario, contra) {
 
     } catch (error) {
         console.error(error);
+
+        mostrarNotificacion("Error", "Usuario o contraseña incorrectos!");
     }
+}
+
+function mostrarNotificacion(titulo, mensaje) {
+  // Elimina una notificación anterior si existe
+  const anterior = document.querySelector(".notification");
+  if (anterior) {
+    anterior.remove();
+  }
+
+  const notificacion = document.createElement("div");
+  notificacion.className = "notification";
+
+  notificacion.innerHTML = `
+    <div class="notification__icon"></div>
+
+    <div class="notification__body">
+      <h2 class="notification__header">${titulo}</h2>
+      <p class="notification__text">${mensaje}</p>
+    </div>
+
+    <div class="notification__action">
+      <button class="button" aria-label="Cerrar">
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(notificacion);
+
+  // Botón para cerrar
+  notificacion.querySelector(".button").addEventListener("click", () => {
+    notificacion.remove();
+  });
+
+  // Se elimina automáticamente después de 4 segundos
+  setTimeout(() => {
+    notificacion.remove();
+  }, 4000);
 }
