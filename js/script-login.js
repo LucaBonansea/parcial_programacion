@@ -1,6 +1,8 @@
 const usuario = document.querySelector(".user-input");
 const contra = document.querySelector(".contra-input");
 const boton = document.querySelector(".continuar-login");
+const main_container = document.querySelector(".main-container");
+
 
 boton.addEventListener('click', function(event){
     event.preventDefault();
@@ -30,6 +32,7 @@ async function login(usuario, contra) {
         const datos = await respuesta.json();
 
         localStorage.setItem("token", datos.token);
+        localStorage.setItem("usuario", usuario);
 
         console.log(datos);
 
@@ -71,7 +74,7 @@ function mostrarNotificacion(titulo, mensaje) {
     </div>
   `;
 
-  document.body.appendChild(notificacion);
+  main_container.appendChild(notificacion);
 
   // Botón para cerrar
   notificacion.querySelector(".button").addEventListener("click", () => {

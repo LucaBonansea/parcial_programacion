@@ -5,11 +5,21 @@ const precio_total = document.querySelector(".saldo");
 const list_added_prod = document.querySelector(".list-added-prod");
 const precio_total1 = document.querySelector(".saldo1");
 const finalizar_compra = document.querySelector(".buy1");
-
+const usuario_ui = document.querySelector(".usuario_ui");
+const cerrar_seccion = document.querySelector(".logout-style");
+const userBtn = document.querySelector(".user-btn");
+const userMenu = document.querySelector(".user-menu");
+const nombreUsuario = document.querySelector(".nombreUsuario");
+const correoUsuario = document.querySelector(".correoUsuario");
+const telefonoUsuario = document.querySelector(".telefonoUsuario");
 const contenedor_caregorias = document.querySelector(".container-categorias");
 const token = localStorage.getItem("token");
+const usuario = localStorage.getItem("usuario");
 
-localStorage.removeItem("token");
+
+usuario_ui.textContent = usuario;
+
+
 
 if(!token){
   window.location.href = "login.html";
@@ -17,9 +27,12 @@ if(!token){
 
 let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
+
+obtener_info_usuario();
 actualizarCarrito();
 obtenerProductos();
 obtener_categorias();
+
 
 async function obtener_categorias(){
   try{
@@ -36,6 +49,7 @@ async function obtener_categorias(){
     agregar_filtros(categorias);
   }catch(error){
     console.log(error);
+    mostrarNotificacion("Error", "No se pudieron cargar las categorias. Intenta nuevamente más tarde.");
   }
 }
 
@@ -119,6 +133,7 @@ async function obtenerProductos() {
 
   } catch (error) {
     console.error(error);
+    mostrarNotificacion("Error", "No se pudieron cargar los productos. Intenta nuevamente más tarde.");
   }
 }
 
@@ -128,11 +143,14 @@ function obtenerTarjetas() {
 
 input.addEventListener('input', function (event) {
   buscador();   
+  console.log("Buscando productos...");
+
+  
 });
 
 function buscador(){
    const texto = (input.value).trim().toLowerCase();
-
+   let visible = 0;
     obtenerTarjetas().forEach(tarjeta => {
       const tituloElem = tarjeta.querySelector('h1');
       let title = "";
@@ -145,10 +163,16 @@ function buscador(){
 
       if (title.includes(texto)) {
         tarjeta.style.display = "";
+        visible++;
       } else {
         tarjeta.style.display = "none";
       }
   });
+
+  if (visible === 0) {
+    mostrarNotificacion("No se encontraron productos", "No hay productos que coincidan con la búsqueda.");
+  }
+
 }
 
 function mostrarProductos(productos){
@@ -350,6 +374,34 @@ finalizar_compra.addEventListener("click", (event) => {
   actualizarCarrito();
 });
 
+cerrar_seccion.addEventListener('click', function(event){
+  localStorage.removeItem("token");
+  localStorage.removeItem("usuario");
+  window.location.href = "login.html";
+  event.preventDefault();
+})
+
+userBtn.addEventListener("click", function(event){
+    if(userMenu.style.display === "block"){
+        userMenu.style.display = "none";
+    } else {
+        userMenu.style.display = "block";
+    }
+
+
+    event.preventDefault();
+
+});
+
+// cerrar al hacer click afuera
+document.addEventListener("click", (e)=>{
+
+    if(!userBtn.contains(e.target) && !userMenu.contains(e.target)){
+        userMenu.style.display = "none";
+    }
+
+});
+
 function mostrarNotificacion(titulo, mensaje) {
   // Elimina una notificación anterior si existe
   const anterior = document.querySelector(".notification");
@@ -386,4 +438,25 @@ function mostrarNotificacion(titulo, mensaje) {
   setTimeout(() => {
     notificacion.remove();
   }, 4000);
+}
+
+async function obtener_info_usuario(){
+  try{
+    const respuesta = await fetch("https://fakestoreapi.com/users/1");
+    const resultado = await respuesta.json();
+
+    console.log(resultado);
+
+    if(!respuesta.ok){
+      console.log("Error al intentar conectarse!")
+    }
+
+    nombreUsuario.textContent = resultado.name.firstname + " " + resultado.name.lastname;
+    correoUsuario.textContent = resultado.email;
+    telefonoUsuario.textContent = resultado.phone;
+  }catch(error){
+    console.log(error);
+    mostrarNotificacion("Error", "No se pudo cargar la información del usuario. Intenta nuevamente más tarde.");
+  }
+  
 }

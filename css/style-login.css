@@ -91,99 +91,70 @@ input{
 
 /*Mensaje de error estilos*/
 
-:root {
-	--accent-900: #49a87d;
-	--accent-800: #1b945b;
-	--check-svg: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' viewBox='0 -960 960 960' width='24' fill='%23ffffff'%3E%3Cpath d='M400-314.46 250.46-464 296-509.54l104 104 264-264L709.54-624 400-314.46Z'/%3E%3C/svg%3E");
-
-	--notification-inset: 2rem;
-
-	font-family: system-ui;
-}
-
-*,
-:after,
-:before {
-	box-sizing: inherit;
-}
-
 .notification {
-	color: rgba(0, 0, 0, 0.7);
-	position: fixed;
-	display: flex;
-	font-size: 0.8rem;
-	letter-spacing: 2px;
-	line-height: 1.4;
-	gap: 1.3rem;
-	top: 0;
-	right: 0;
-	margin: var(--notification-inset);
-	width: 18rem;
-	background-color: white;
-	box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.25);
-	border-radius: 0.5rem;
-	max-width: calc(100% - 6rem);
-	z-index: 2;
-	padding: 1.3rem 1.25rem 1.25rem;
-	overflow: clip;
-	transform: translateX(calc(100% + var(--notification-inset)));
-	animation: slideInOut 4s infinite cubic-bezier(0.33, 0, 0.66, 1.33);
-	animation-play-state: var(--animation-play-state);
-
-	&:hover {
-		--animation-play-state: paused;
-	}
-
-	&:before {
-		content: "";
-		display: block;
-		inset: 0 0 auto;
-		height: 0.5rem;
-		background-color: rgb(255, 83, 30);
-		transform-origin: left;
-		position: absolute;
-		animation: countdown 4s infinite linear;
-		animation-play-state: var(--animation-play-state);
-	}
-
-	&__text {
-		margin: 0.3rem 0 0;
-	}
-
-	&__header {
-		color: black;
-		margin: 0;
-		font-size: 1.5rem;
-		font-weight: 600;
-	}
-
-	&__action {
-		margin-left: auto;
-	}
-
-	&__icon {
-		border-radius: 50%;
-		display: block;
-		aspect-ratio: 1;
-		background-size: 3rem;
-		background-color: var(--accent-900);
-		background-image: var(--check-svg);
-		background-repeat: no-repeat;
-		background-position: 50% 100%;
-		width: 3.2rem;
-		margin-bottom: auto;
-		flex-shrink: 0;
-	}
+    color: rgba(0,0,0,.7);
+    position: fixed;
+    display: flex;
+    font-size: .6rem;
+    letter-spacing: 2px;
+    line-height: 1.4;
+    gap: 1.3rem;
+    top: 0;
+    right: 0;
+    margin: var(--notification-inset);
+    width: 24rem;
+    background: white;
+    box-shadow: 0 0 .5rem rgba(0,0,0,.25);
+    border-radius: .5rem;
+    max-width: calc(100% - 6rem);
+    z-index: 2;
+    padding: 1.3rem 1.25rem 1.25rem;
+    overflow: hidden;
+    transform: translateX(calc(100% + var(--notification-inset)));
+    animation: slideInOut 4s forwards;
 }
 
-.button {
-	appearance: none;
-	background: no-repeat;
-	border: none;
-	font: inherit;
-	margin: 0;
-	color: currentColor;
-	padding: 0;
+.notification:hover {
+    --animation-play-state: paused;
+}
+
+.notification::before {
+    content: "";
+    display: block;
+    inset: 0 0 auto;
+    height: .5rem;
+    background: rgb(255,83,30);
+    transform-origin: left;
+    position: absolute;
+    animation: countdown 4s linear forwards;
+}
+
+.notification__text {
+    margin: .3rem 0 0;
+}
+
+.notification__header {
+    color: black;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.notification__action {
+    margin-left: auto;
+}
+
+.notification__icon {
+    border-radius: 50%;
+    display: block;
+    aspect-ratio: 1;
+    background-size: 3rem;
+    background-color: var(--accent-900);
+    background-image: var(--check-svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 3.2rem;
+    flex-shrink: 0;
 }
 
 @keyframes slideInOut {

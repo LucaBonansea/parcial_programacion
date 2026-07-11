@@ -368,6 +368,71 @@ overflow-y: auto;
     justify-content: center;
 }
 
+.logout-style{
+    border: none;
+    background-color: transparent;
+    padding: 5px;
+
+    i{
+        color: red;
+    }
+    cursor: pointer;
+}
+
+.user-menu {
+    position: absolute;
+    top: 45px;
+    right: 0;
+
+    width: 280px;
+    background: white;
+
+    border-radius: 12px;
+    padding: 20px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+
+    display: none;
+}
+
+
+.user-info h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+
+.user-info p {
+    margin: 6px 0;
+    color: #666;
+}
+
+
+.user-menu hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 15px 0;
+}
+
+
+.logout-btn {
+    width: 100%;
+    padding: 10px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #ef4444;
+    color: white;
+
+    cursor: pointer;
+}
+
+
+.logout-btn:hover {
+    background: #dc2626;
+}
+
 
 
 /* ============================
